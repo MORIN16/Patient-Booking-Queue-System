@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Login</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+<form class="form-container" name="patientForm" method="post" action="/login" onsubmit="return validateForm()">
+    <h2 class="mb-4 text-center">ABC HOSPITAL</h2>
+    <div class="form-group">
+        <label for="patientId">Patient ID</label>
+        <input type="text" class="form-control" id="patientId" name="patientId" required>
+    </div>
+    <div class="form-group">
+        <label for="patientName">Patient Name</label>
+        <input type="text" class="form-control" id="patientName" name="patientName" required>
+    </div>
+    <div class="text-danger mb-3" id="error-message"></div>
+    <button type="submit" class="btn btn-primary btn-block">Login</button>
+    <div class="form-group text-center mt-3">
+        <p>Don't have an account? <a href="/register">Register</a></p>
+    </div>
+</form>
+<script>
+    function validateForm() {
+        const patientId = document.getElementById("patientId").value;
+        const patientName = document.getElementById("patientName").value;
+        if (!patientId || !patientName) {
+            document.getElementById("error-message").innerText = "Please fill out all fields.";
+            return false;
+        }
+        return true;
+    }
+</script>
+</body>
+</html>
+
